@@ -48,6 +48,81 @@ const Navbar = () => {
   );
 };
 
+// --- BACKGROUND ANIMATION ---
+const TracingGrid = () => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Horizontal tracers
+      gsap.utils.toArray('.tracer-h').forEach((tracer) => {
+        gsap.fromTo(tracer, 
+          { x: '-100vw' }, 
+          { 
+            x: '100vw', 
+            duration: gsap.utils.random(4, 10), 
+            repeat: -1, 
+            ease: 'none', 
+            delay: gsap.utils.random(0, 5) 
+          }
+        );
+      });
+      // Vertical tracers
+      gsap.utils.toArray('.tracer-v').forEach((tracer) => {
+        gsap.fromTo(tracer, 
+          { y: '-100vh' }, 
+          { 
+            y: '100vh', 
+            duration: gsap.utils.random(4, 10), 
+            repeat: -1, 
+            ease: 'none', 
+            delay: gsap.utils.random(0, 5) 
+          }
+        );
+      });
+    }, containerRef);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-background">
+      {/* Grid Pattern */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)`,
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)'
+        }}
+      ></div>
+
+      {/* Tracers container with mask */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)'
+        }}
+      >
+        {/* H Tracers - align to 40px grid */}
+        <div className="tracer-h absolute top-[80px] left-0 w-[300px] h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-h absolute top-[240px] left-0 w-[400px] h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-h absolute top-[440px] left-0 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-h absolute top-[600px] left-0 w-[500px] h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-h absolute top-[760px] left-0 w-[300px] h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+
+        {/* V Tracers - align to 40px grid */}
+        <div className="tracer-v absolute left-[120px] top-0 h-[400px] w-[1px] bg-gradient-to-b from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-v absolute left-[360px] top-0 h-[300px] w-[1px] bg-gradient-to-b from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-v absolute left-[680px] top-0 h-[500px] w-[1px] bg-gradient-to-b from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-v absolute left-[920px] top-0 h-[200px] w-[1px] bg-gradient-to-b from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+        <div className="tracer-v absolute left-[1240px] top-0 h-[400px] w-[1px] bg-gradient-to-b from-transparent via-accent to-transparent shadow-[0_0_8px_#0066FF] opacity-80" />
+      </div>
+    </div>
+  );
+};
+
 // --- HERO ---
 const Hero = () => {
   const heroRef = useRef(null);
@@ -67,26 +142,19 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={heroRef} className="relative w-full h-[100dvh] flex items-end pb-24 md:pb-32 px-6 md:px-16 overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2672" 
-          alt="Abstract Tech" 
-          className="w-full h-full object-cover object-center opacity-40 grayscale"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-white/30"></div>
-      </div>
-      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:w-2/3 lg:w-1/2 gap-6">
+    <section ref={heroRef} className="relative w-full h-[100dvh] flex items-center justify-start pb-24 md:pb-32 px-6 md:px-16 overflow-hidden bg-background">
+      <TracingGrid />
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:w-2/3 lg:w-1/2 gap-6 mt-20">
         <p className="hero-element font-mono text-accent uppercase tracking-widest text-sm font-semibold">
           AI Coding Assistant
         </p>
-        <h1 className="hero-element flex flex-col gap-2">
+        <h1 className="hero-element flex flex-col gap-1">
           <span className="font-sans font-medium text-2xl md:text-4xl text-primary/80 tracking-tight">Trace is the</span>
-          <span className="font-display font-bold text-6xl md:text-8xl lg:text-[7rem] leading-[0.9] tracking-tighter">
+          <span className="font-display font-bold text-6xl md:text-8xl lg:text-[7rem] leading-[0.85] tracking-tighter">
             Command<br/>Center.
           </span>
         </h1>
-        <p className="hero-element font-sans text-lg md:text-xl text-primary/70 max-w-md mt-4">
+        <p className="hero-element font-sans text-lg md:text-xl text-primary/70 max-w-xl mt-4 leading-relaxed">
           Fix production from your phone. Debug, modify, test, and deploy codebases autonomously.
         </p>
         <div className="hero-element mt-6 flex flex-col sm:flex-row items-center gap-4">
